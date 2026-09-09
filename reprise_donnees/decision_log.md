@@ -37,3 +37,19 @@ Ce journal trace, dans l'ordre chronologique, chaque décision de nettoyage appl
 **Justification** : 43 lignes à -1. Un délai de réponse ne peut pas être négatif dans la réalité, donc -1 est un code de remplissage, pas une mesure valide.
 
 **Résultat** : le nombre de valeurs manquantes sur cette colonne passe à 1114 (manquants déjà connus + 43 nouveaux, ajusté après suppression des doublons).
+
+## Normalisation des graphies sur `offre`
+
+**Décision** : uniformisation de la casse via `str.lower()`.
+
+**Justification** : la colonne comportait 9 variantes du même contenu (Pro/pro/PRO, Essentiel/essentiel/ESSENTIEL, Premium/premium/PREMIUM), un problème de casse pur. Sans correction, le modèle aurait traité ces variantes comme des catégories distinctes, diluant artificiellement le signal de chaque offre réelle.
+
+**Résultat** : 9 catégories fusionnées en 3 (pro : 2546, essentiel : 2321, premium : 1133).
+
+## Normalisation des graphies sur `region`
+
+**Décision** : fusion des variantes "IDF" et "Ile-de-France" (sans accent) vers la graphie de référence "Île-de-France", via `replace()`.
+
+**Justification** : trois graphies désignaient la même région (Île-de-France : 1004, IDF : 238, Ile-de-France : 122), un problème combinant casse et abréviation, non traitable par un simple `str.lower()`.
+
+**Résultat** : les trois variantes fusionnées en une seule catégorie "Île-de-France" (1004 + 238 + 122 = 1364 lignes). Les valeurs manquantes (473, soit 7,9 %) ne sont pas concernées par cette étape, elles seront traitées à l'imputation.

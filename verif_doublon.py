@@ -35,3 +35,16 @@ df["delai_reponse_moyen_h"] = df["delai_reponse_moyen_h"].replace(-1, pd.NA)
 # Vérification
 print("Valeurs manquantes après conversion :")
 print(df[["nb_utilisateurs", "delai_reponse_moyen_h"]].isna().sum())
+
+print(df["offre"].value_counts())
+df["offre"] = df["offre"].str.lower()
+print(df["offre"].value_counts())
+
+print(df["region"].value_counts(dropna=False))
+
+df["region"] = df["region"].replace({
+    "IDF": "Île-de-France",
+    "Ile-de-France": "Île-de-France",
+})
+
+print(df["region"].value_counts(dropna=False))
