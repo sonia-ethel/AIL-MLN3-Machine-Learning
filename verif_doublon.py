@@ -25,3 +25,13 @@ print(df["version_logicielle"].value_counts(dropna=False))
 print(df["nb_utilisateurs"].value_counts().sort_index(ascending=False).head(10))
 
 print((df["delai_reponse_moyen_h"] == -1).sum())
+
+# nb_utilisateurs : 99999 est un code de remplissage, pas une vraie mesure
+df["nb_utilisateurs"] = df["nb_utilisateurs"].replace(99999, pd.NA)
+
+# delai_reponse_moyen_h : -1 est un code de remplissage, un délai ne peut pas être négatif
+df["delai_reponse_moyen_h"] = df["delai_reponse_moyen_h"].replace(-1, pd.NA)
+
+# Vérification
+print("Valeurs manquantes après conversion :")
+print(df[["nb_utilisateurs", "delai_reponse_moyen_h"]].isna().sum())

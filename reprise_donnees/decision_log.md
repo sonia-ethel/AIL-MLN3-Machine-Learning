@@ -16,12 +16,24 @@ Ce journal trace, dans l'ordre chronologique, chaque décision de nettoyage appl
 
 ## Type de `version_logicielle`
 
-*(à compléter une fois le résultat du `value_counts()` obtenu)*
+**Décision** : conversion du type de `float64` vers texte/catégorie (`astype(str)`).
+
+**Justification** : les valeurs ("3.2", "3.4", "4.0", "4.1") sont des étiquettes de version, pas une échelle numérique continue. Les traiter comme des nombres aurait laissé le modèle supposer une distance mathématique inexistante entre les versions.
+
+**Résultat** : 4 catégories confirmées (4.0 : 2210, 3.4 : 1441, 4.1 : 1333, 3.2 : 716) + 300 valeurs manquantes (5,0 %, cohérent avec l'audit initial).
 
 ## Code de remplissage sur `nb_utilisateurs`
 
-*(à compléter une fois l'ampleur du problème vérifiée)*
+**Décision** : remplacement de la valeur 99999 par une valeur manquante (`NaN`).
+
+**Justification** : 21 lignes exactement à 99999, alors que la valeur suivante la plus élevée est 4983. Écart trop important et valeur trop ronde pour être une vraie mesure : code de remplissage technique ("non renseigné"), pas une observation réelle.
+
+**Résultat** : 21 nouvelles valeurs manquantes sur `nb_utilisateurs`.
 
 ## Code de remplissage sur `delai_reponse_moyen_h`
 
-*(à compléter une fois l'ampleur du problème vérifiée)*
+**Décision** : remplacement de la valeur -1 par une valeur manquante (`NaN`).
+
+**Justification** : 43 lignes à -1. Un délai de réponse ne peut pas être négatif dans la réalité, donc -1 est un code de remplissage, pas une mesure valide.
+
+**Résultat** : le nombre de valeurs manquantes sur cette colonne passe à 1114 (manquants déjà connus + 43 nouveaux, ajusté après suppression des doublons).
