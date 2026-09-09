@@ -1,4 +1,5 @@
 import pandas as pd
+import numpy as np  # à ajouter en haut du fichier si pas déjà présent
 
 df = pd.read_csv("dataset/incidents_clients.csv")
 
@@ -27,11 +28,10 @@ print(df["nb_utilisateurs"].value_counts().sort_index(ascending=False).head(10))
 print((df["delai_reponse_moyen_h"] == -1).sum())
 
 # nb_utilisateurs : 99999 est un code de remplissage, pas une vraie mesure
-df["nb_utilisateurs"] = df["nb_utilisateurs"].replace(99999, pd.NA)
+df["nb_utilisateurs"] = df["nb_utilisateurs"].replace(99999, np.nan)
 
 # delai_reponse_moyen_h : -1 est un code de remplissage, un délai ne peut pas être négatif
-df["delai_reponse_moyen_h"] = df["delai_reponse_moyen_h"].replace(-1, pd.NA)
-
+df["delai_reponse_moyen_h"] = df["delai_reponse_moyen_h"].replace(-1, np.nan)
 # Vérification
 print("Valeurs manquantes après conversion :")
 print(df[["nb_utilisateurs", "delai_reponse_moyen_h"]].isna().sum())
@@ -95,3 +95,33 @@ print("\nTaux d'incidents par split :")
 print(f"Train : {y_train.mean():.3f}")
 print(f"Validation : {y_val.mean():.3f}")
 print(f"Test : {y_test.mean():.3f}")
+
+from sklearn.impute import SimpleImputer
+
+# Imputation numérique : médiane, calculée sur train uniquement
+numeric_cols = ["nb_utilisateurs", "delai_reponse_moyen_h", "satisfaction_derniere_enquete"]
+
+imputer_num = SimpleImputer(strategy="median")
+imputer_num.fit(X_train[numeric_cols])  # fit UNIQUEMENT sur train
+
+X_train[numeric_cols] = imputer_num.transform(X_train[numeric_cols])
+X_val[numeric_cols] = imputer_num.transform(X_val[numeric_cols])
+X_test[numeric_cols] = imputer_num.transform(X_test[numeric_cols])
+
+# Imputation catégorielle : mode, calculé sur train uniquement
+categorical_cols = ["region", "version_logicielle"]
+
+imputer_cat = SimpleImputer(strategy="most_frequent")
+imputer_cat.fit(X_train[categorical_cols])  # fit UNIQUEMENT sur train
+
+X_train[categorical_cols] = imputer_cat.transform(X_train[categorical_cols])
+X_val[categorical_cols] = imputer_cat.transform(X_val[categorical_cols])
+X_test[categorical_cols] = imputer_cat.transform(X_test[categorical_cols])
+
+# Vérification : plus aucune valeur manquante
+print("Valeurs manquantes restantes (train) :")
+print(X_train.isna().sum().sum())
+print("Valeurs manquantes restantes (val) :")
+print(X_val.isna().sum().sum())
+print("Valeurs manquantes restantes (test) :")
+print(X_test.isna().sum().sum())
