@@ -53,3 +53,39 @@ Ce journal trace, dans l'ordre chronologique, chaque décision de nettoyage appl
 **Justification** : trois graphies désignaient la même région (Île-de-France : 1004, IDF : 238, Ile-de-France : 122), un problème combinant casse et abréviation, non traitable par un simple `str.lower()`.
 
 **Résultat** : les trois variantes fusionnées en une seule catégorie "Île-de-France" (1004 + 238 + 122 = 1364 lignes). Les valeurs manquantes (473, soit 7,9 %) ne sont pas concernées par cette étape, elles seront traitées à l'imputation.
+
+## Exclusion des variables hors périmètre
+
+**Décision** : suppression de `score_sante_compte` et `geste_commercial_eur` du DataFrame.
+
+**Justification** : actée dès le cadrage (data-card.md), ces deux variables sont inutilisables au moment de la décision (voir Data Card, section Production).
+
+**Résultat** : 22 colonnes → 20 colonnes.
+
+## Séparation de `client_id`
+
+**Décision** : `client_id` retiré des features d'entraînement mais conservé à part (variable `identifiants`), pour pouvoir recoller les prédictions finales aux bons clients dans `predictions.csv`.
+
+**Justification** : un identifiant technique n'a aucune valeur prédictive et ne doit jamais servir de feature au modèle, mais il reste nécessaire pour la restitution finale.
+
+**Résultat** : 20 colonnes → 19 colonnes dans le jeu de features.
+
+## Split train / validation / test
+
+**Décision** : split aléatoire stratifié (et non chronologique) en 70 % train / 15 % validation / 15 % test, `random_state=42`, réalisé en deux appels de `train_test_split` (train vs reste, puis validation vs test).
+
+**Justification du choix aléatoire plutôt que chronologique** : la colonne `date_observation` contient une seule et unique date (30/06/2026) pour les 6000 lignes. Un split chronologique n'a pas de sens en l'absence de variation temporelle réelle dans les données.
+
+**Justification de la stratification** : la cible est déséquilibrée (14,1 % d'incidents). Sans `stratify=y`, le tirage aléatoire aurait pu produire des proportions très différentes d'un split à l'autre, rendant la comparaison train/validation/test peu fiable.
+
+**Résultat** :
+
+| Split | Lignes | Taux d'incidents |
+| --- | --- | --- |
+| Train | 4200 (70 %) | 14,1 % |
+| Validation | 900 (15 %) | 14,0 % |
+| Test | 900 (15 %) | 14,1 % |
+
+Écart maximal entre splits : 0,1 point de pourcentage, largement sous le seuil de vigilance de 2 points mentionné dans les cours. Split jugé propre et représentatif.
+
+**Règle à respecter pour la suite** : ce split est figé à partir de maintenant. L'imputation des valeurs manquantes et tout futur feature engineering devront être calculés sur `X_train` uniquement, puis appliqués tels quels à `X_val` et `X_test`, jamais recalculés dessus.
