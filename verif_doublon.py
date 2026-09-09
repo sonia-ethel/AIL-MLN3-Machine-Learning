@@ -125,3 +125,50 @@ print("Valeurs manquantes restantes (val) :")
 print(X_val.isna().sum().sum())
 print("Valeurs manquantes restantes (test) :")
 print(X_test.isna().sum().sum())
+
+colonnes_sans_variation = ["pays", "date_observation"]
+
+X_train = X_train.drop(columns=colonnes_sans_variation)
+X_val = X_val.drop(columns=colonnes_sans_variation)
+X_test = X_test.drop(columns=colonnes_sans_variation)
+
+print(f"Colonnes restantes : {X_train.shape[1]}")
+
+
+# Combien de formats différents cohabitent dans cette colonne ?
+import re
+
+formats_observes = X_train["date_derniere_maj"].astype(str).apply(
+    lambda x: "YYYY-MM-DD" if re.match(r"^\d{4}-\d{2}-\d{2}$", x)
+    else "DD/MM/YYYY" if re.match(r"^\d{2}/\d{2}/\d{4}$", x)
+    else "autre"
+)
+print(formats_observes.value_counts())
+
+
+date_reference = pd.Timestamp("2026-06-30")
+
+for split in [X_train, X_val, X_test]:
+    split["date_derniere_maj"] = pd.to_datetime(split["date_derniere_maj"], format="mixed", dayfirst=False)
+    split["jours_depuis_maj"] = (date_reference - split["date_derniere_maj"]).dt.days
+    split.drop(columns=["date_derniere_maj"], inplace=True)
+
+print(X_train[["jours_depuis_maj"]].describe())
+
+print((X_train["jours_depuis_maj"] < 0).sum())
+print(X_train[X_train["jours_depuis_maj"] < 0]["jours_depuis_maj"].describe())
+
+# Étape 1 : transformer les valeurs négatives en NaN, sur les 3 splits
+for split in [X_train, X_val, X_test]:
+    split["jours_depuis_maj"] = split["jours_depuis_maj"].where(split["jours_depuis_maj"] >= 0, np.nan)
+
+# Étape 2 : calculer la médiane UNIQUEMENT sur le train (hors valeurs négatives, déjà en NaN)
+mediane_jours = X_train["jours_depuis_maj"].median()
+print(f"Médiane calculée sur train : {mediane_jours}")
+
+# Étape 3 : appliquer cette médiane du train aux 3 splits
+for split in [X_train, X_val, X_test]:
+    split["jours_depuis_maj"] = split["jours_depuis_maj"].fillna(mediane_jours)
+
+# Vérification
+print(X_train["jours_depuis_maj"].describe())
