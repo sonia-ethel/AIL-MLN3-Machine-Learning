@@ -18,3 +18,10 @@ lignes_apres = len(df)
 print(f"Lignes avant : {lignes_avant}")
 print(f"Lignes après : {lignes_apres}")
 print(f"Doublons supprimés : {lignes_avant - lignes_apres}")
+
+df["version_logicielle"] = df["version_logicielle"].astype(str)
+print(df["version_logicielle"].value_counts(dropna=False))
+
+print(df["nb_utilisateurs"].value_counts().sort_index(ascending=False).head(10))
+
+print((df["delai_reponse_moyen_h"] == -1).sum())
