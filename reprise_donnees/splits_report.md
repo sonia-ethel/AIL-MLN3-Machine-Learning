@@ -34,3 +34,11 @@
 ## Limite explicite
 
 L'absence de variation temporelle dans le dataset d'entraînement (une seule date d'observation) signifie que ce split ne permet pas de vérifier la stabilité du modèle dans le temps. Rien ne garantit que les mêmes performances se maintiennent à une autre période de l'année (risque de dérive saisonnière), un point déjà noté comme limite dans la Data Card.
+
+## Mise à jour post-feature engineering
+
+Après la création de `jours_depuis_maj` et l'encodage catégoriel, le jeu de features final compte **42 colonnes** (contre 19 juste après le split initial), réparties en 10 variables numériques et 32 variables catégorielles encodées en One-Hot.
+
+**Rappel important** : toutes les transformations réalisées après le split (imputation, feature engineering, encodage) ont été calculées exclusivement sur `X_train`, puis appliquées telles quelles à `X_val` et `X_test`, sans aucun recalcul. Le split lui-même (tailles et distribution de la cible par fraction) n'a pas changé depuis sa création initiale.
+
+**Fichiers finaux exportés** : `outputs/splits/X_train_final.csv`, `X_val_final.csv`, `X_test_final.csv`, `y_train.csv`, `y_val.csv`, `y_test.csv`.

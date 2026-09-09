@@ -89,3 +89,27 @@ Ce journal trace, dans l'ordre chronologique, chaque décision de nettoyage appl
 Écart maximal entre splits : 0,1 point de pourcentage, largement sous le seuil de vigilance de 2 points mentionné dans les cours. Split jugé propre et représentatif.
 
 **Règle à respecter pour la suite** : ce split est figé à partir de maintenant. L'imputation des valeurs manquantes et tout futur feature engineering devront être calculés sur `X_train` uniquement, puis appliqués tels quels à `X_val` et `X_test`, jamais recalculés dessus.
+
+## Feature engineering : `jours_depuis_maj`
+
+**Décision** : création d'une nouvelle variable `jours_depuis_maj`, calculée comme le nombre de jours entre `date_derniere_maj` et la date d'observation (30/06/2026), puis suppression de `date_derniere_maj`.
+
+**Justification** : une date brute avec 718 valeurs distinctes ne peut pas être encodée en catégories (créerait 718 colonnes inutiles et perdrait la notion d'ordre temporel). Le nombre de jours écoulés est une mesure continue qui capture le signal métier réel : depuis combien de temps le client n'a pas eu de mise à jour.
+
+**Incident rencontré et corrigé** : la colonne contenait deux formats de date différents (4080 lignes en YYYY-MM-DD, 120 lignes en DD/MM/YYYY dans le train). Un premier essai avec `pd.to_datetime()` sans précision de format a échoué (`ValueError`). Corrigé avec `format="mixed"`, qui détecte automatiquement le format ligne par ligne.
+
+**Second incident** : 12 lignes (0,3 % du train) présentaient un `jours_depuis_maj` négatif (jusqu'à -156), impossible dans la réalité (mise à jour "future" par rapport à la date d'observation). Traitées comme valeurs manquantes déguisées, puis imputées par la médiane du train (88,5 jours), selon la même logique que pour `nb_utilisateurs` et `delai_reponse_moyen_h`.
+
+## Colonnes supprimées pour variance nulle
+
+**Décision** : suppression de `pays` et `date_observation`.
+
+**Justification** : ces deux colonnes n'ont qu'une seule valeur possible sur les 6000 lignes ("FR" et "2026-06-30"). Une colonne sans variation ne peut mathématiquement apporter aucune information au modèle, quelle que soit sa signification métier.
+
+## Encodage catégoriel
+
+**Décision** : One-Hot Encoding appliqué à `segment`, `region`, `canal_acquisition`, `offre`, `contrat_support`, `version_logicielle` (32 colonnes générées), `fit()` réalisé uniquement sur le train puis appliqué à validation et test.
+
+**Justification** : pas d'ordre naturel entre les catégories (ex. TPE/PME/ETI), un encodage ordinal (0,1,2...) aurait fait croire au modèle à une hiérarchie ou une distance numérique inexistante.
+
+**Résultat final** : jeu de features à 42 colonnes (10 numériques + 32 encodées), exporté dans `outputs/splits/` (X_train_final.csv, X_val_final.csv, X_test_final.csv, y_train.csv, y_val.csv, y_test.csv).
