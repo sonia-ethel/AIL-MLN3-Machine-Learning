@@ -172,3 +172,55 @@ for split in [X_train, X_val, X_test]:
 
 # Vérification
 print(X_train["jours_depuis_maj"].describe())
+
+
+from sklearn.preprocessing import OneHotEncoder
+
+colonnes_categorielles = ["segment", "region", "canal_acquisition", "offre", "contrat_support", "version_logicielle"]
+
+encoder = OneHotEncoder(handle_unknown="ignore", sparse_output=False)
+encoder.fit(X_train[colonnes_categorielles])  # fit UNIQUEMENT sur train
+
+# Transformer les 3 splits
+X_train_encoded = encoder.transform(X_train[colonnes_categorielles])
+X_val_encoded = encoder.transform(X_val[colonnes_categorielles])
+X_test_encoded = encoder.transform(X_test[colonnes_categorielles])
+
+print(f"Nombre de nouvelles colonnes après encodage : {X_train_encoded.shape[1]}")
+print(encoder.get_feature_names_out(colonnes_categorielles))
+
+
+
+colonnes_numeriques = ["anciennete_mois", "nb_utilisateurs", "montant_mensuel_eur",
+                        "nb_tickets_90j", "nb_tickets_critiques_90j", "delai_reponse_moyen_h",
+                        "taux_disponibilite_90j", "nb_incidents_reseau_90j",
+                        "satisfaction_derniere_enquete", "jours_depuis_maj"]
+
+noms_colonnes_encodees = encoder.get_feature_names_out(colonnes_categorielles)
+
+def assembler(X_num, X_cat_encoded, index_original):
+    df_num = X_num[colonnes_numeriques].reset_index(drop=True)
+    df_cat = pd.DataFrame(X_cat_encoded, columns=noms_colonnes_encodees)
+    return pd.concat([df_num, df_cat], axis=1)
+
+# CE MORCEAU MANQUAIT :
+X_train_final = assembler(X_train, X_train_encoded, X_train.index)
+X_val_final = assembler(X_val, X_val_encoded, X_val.index)
+X_test_final = assembler(X_test, X_test_encoded, X_test.index)
+
+print(f"Shape final train : {X_train_final.shape}")
+print(f"Shape final val : {X_val_final.shape}")
+print(f"Shape final test : {X_test_final.shape}")
+
+import os
+
+os.makedirs("outputs/splits", exist_ok=True)
+
+X_train_final.to_csv("outputs/splits/X_train_final.csv", index=False)
+X_val_final.to_csv("outputs/splits/X_val_final.csv", index=False)
+X_test_final.to_csv("outputs/splits/X_test_final.csv", index=False)
+y_train.to_csv("outputs/splits/y_train.csv", index=False)
+y_val.to_csv("outputs/splits/y_val.csv", index=False)
+y_test.to_csv("outputs/splits/y_test.csv", index=False)
+
+print("Fichiers sauvegardés dans outputs/splits/")
