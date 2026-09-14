@@ -113,3 +113,13 @@ Ce journal trace, dans l'ordre chronologique, chaque décision de nettoyage appl
 **Justification** : pas d'ordre naturel entre les catégories (ex. TPE/PME/ETI), un encodage ordinal (0,1,2...) aurait fait croire au modèle à une hiérarchie ou une distance numérique inexistante.
 
 **Résultat final** : jeu de features à 42 colonnes (10 numériques + 32 encodées), exporté dans `outputs/splits/` (X_train_final.csv, X_val_final.csv, X_test_final.csv, y_train.csv, y_val.csv, y_test.csv).
+
+## Incident : colonne parasite version_logicielle_nan (bug de reproductibilité)
+
+**Symptôme** : en réexécutant le script sur une autre machine, 43 colonnes obtenues au lieu de 42, avec une catégorie supplémentaire `version_logicielle_nan`.
+
+**Cause racine** : la ligne `df["version_logicielle"] = df["version_logicielle"].astype(str)` a un comportement différent selon la version de pandas installée. Sur certaines versions, les valeurs manquantes (`NaN`) sont converties en la chaîne de texte `"nan"` par `astype(str)`, ce qui les rend invisibles pour `SimpleImputer` (qui ne les reconnaît plus comme manquantes) et fait que `OneHotEncoder` leur crée ensuite sa propre colonne. Le `requirements.txt` initial fixait uniquement des bornes minimales (`pandas>=2.2`), ce qui permettait d'installer des versions différentes selon la machine.
+
+**Correction appliquée** :
+- Remplacement de `astype(str)` par `astype(str).where(df["version_logicielle"].notna())`, pour convertir les vraies valeurs en texte tout en préservant les `NaN` d'origine, peu importe la version de pandas.
+- Passage du `requirements.txt` en versions figées (`==`) plutôt qu'en bornes minimales (`>=`), pour garantir un environnement identique entre toutes les machines.

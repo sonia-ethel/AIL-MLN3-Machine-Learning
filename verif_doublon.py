@@ -1,7 +1,11 @@
 import pandas as pd
-import numpy as np  # à ajouter en haut du fichier si pas déjà présent
+import numpy as np  
 
 df = pd.read_csv("dataset/incidents_clients.csv")
+
+# Diagnostic temporaire, à retirer après vérification
+print(df["version_logicielle"].isna().sum())
+print(df["version_logicielle"].dtype)
 
 # Vérifier si les doublons sont stricts (toutes colonnes identiques)
 # ou juste des client_id répétés avec des valeurs différentes
@@ -20,7 +24,8 @@ print(f"Lignes avant : {lignes_avant}")
 print(f"Lignes après : {lignes_apres}")
 print(f"Doublons supprimés : {lignes_avant - lignes_apres}")
 
-df["version_logicielle"] = df["version_logicielle"].astype(str)
+df["version_logicielle"] = df["version_logicielle"].astype(str).where(df["version_logicielle"].notna())
+print(df["version_logicielle"].apply(type).value_counts())
 print(df["version_logicielle"].value_counts(dropna=False))
 
 print(df["nb_utilisateurs"].value_counts().sort_index(ascending=False).head(10))
