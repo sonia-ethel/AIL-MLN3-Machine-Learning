@@ -2,6 +2,7 @@ import pandas as pd
 from sklearn.dummy import DummyClassifier
 from sklearn.metrics import f1_score, classification_report
 from sklearn.linear_model import LogisticRegression
+from sklearn.preprocessing import StandardScaler
 
 
 # Chargement des données depuis outputs/splits/
@@ -22,14 +23,32 @@ print(f"F1-score du DummyClassifier : {f1_dummy:.3f}")
 print(classification_report(y_val, y_pred_dummy))
 
 
+# Mise à l'échelle des features numériques, fit UNIQUEMENT sur train
+scaler = StandardScaler()
+scaler.fit(X_train_final)
 
+X_train_scaled = scaler.transform(X_train_final)
+X_val_scaled = scaler.transform(X_val_final)
 
+print(X_train_final.iloc[0, :5])
+print(X_train_scaled[0, :5])
+
+# Baseline 2 : Logistic Regression (scaled)
 log_reg = LogisticRegression(max_iter=1000, random_state=42)
-log_reg.fit(X_train_final, y_train)
+log_reg.fit(X_train_scaled, y_train)
 
-y_pred_log_reg = log_reg.predict(X_val_final)
+y_pred_log_reg = log_reg.predict(X_val_scaled)
 
 f1_log_reg = f1_score(y_val, y_pred_log_reg)
-print(f"F1-score de la Logistic Regression : {f1_log_reg:.3f}")
+print(f"F1-score de la Logistic Regression (scaled) : {f1_log_reg:.3f}")
 print(classification_report(y_val, y_pred_log_reg))
 
+# Logistic Regression avec class_weight="balanced"
+log_reg_balanced = LogisticRegression(max_iter=1000, random_state=42, class_weight="balanced")
+log_reg_balanced.fit(X_train_scaled, y_train)
+
+y_pred_log_reg_balanced = log_reg_balanced.predict(X_val_scaled)
+
+f1_log_reg_balanced = f1_score(y_val, y_pred_log_reg_balanced)
+print(f"F1-score de la Logistic Regression (balanced) : {f1_log_reg_balanced:.3f}")
+print(classification_report(y_val, y_pred_log_reg_balanced))
