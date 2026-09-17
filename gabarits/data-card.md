@@ -34,7 +34,10 @@ Distribution de la cible sur le jeu d'entraînement : **14,1 % d'incidents (clas
 
 **Justification métier** : un faux négatif (incident réel non détecté) laisse un client en danger sans accompagnement, un coût jugé plus élevé qu'un faux positif (contact inutile de l'équipe support). L'accuracy est écartée car trompeuse sur un dataset déséquilibré (un modèle prédisant toujours "pas d'incident" atteindrait déjà 85,9 % d'accuracy sans avoir rien appris).
 
-**Métrique secondaire** : AUC-ROC.
+
+**Métrique secondaire** : AUC-PR (precision-recall), préférée à l'AUC-ROC compte tenu du déséquilibre de classes (14,1% d'incidents). L'AUC-ROC se base sur le taux de faux positifs, calculé sur l'ensemble de la classe majoritaire (85,9% sans incident) : un modèle peut obtenir un score AUC-ROC élevé tout en détectant mal les incidents, car ses erreurs sur la petite classe positive pèsent peu dans le calcul global. L'AUC-PR, en se concentrant sur la précision et le rappel de la classe positive, ne se dilue pas dans la classe majoritaire et reflète mieux la capacité du modèle à détecter les incidents, ce qui est directement aligné avec l'objectif métier.
+
+**Métrique indicative** : AUC-ROC, conservée à titre de référence mais à interpréter avec prudence vu le déséquilibre de classes.
 
 ## Preuves
 
