@@ -1,0 +1,78 @@
+=== Répartition des résultats ===
+type
+VN    557
+FP    216
+VP     84
+FN     43
+Name: count, dtype: int64
+
+=== Rappel par segment (segments avec au moins 10 incidents), du plus faible au plus fort ===
+Rappel global : 0.661
+                                        segment  n_clients  n_incidents  taux_incident  rappel
+                     version_logicielle_4.0 = 1        382           30          0.079   0.267
+              nb_tickets_90j dans (-0.001, 1.0]        381           38          0.100   0.342
+         jours_depuis_maj dans (-0.001, 51.667]        300           31          0.103   0.387
+                        segment_Particulier = 1        317           23          0.073   0.391
+              nb_utilisateurs dans (0.999, 3.0]        386           36          0.093   0.417
+        montant_mensuel_eur dans (6.619, 34.15]        300           22          0.073   0.455
+                           region_Grand Est = 1         67           11          0.164   0.455
+     delai_reponse_moyen_h dans (7.967, 13.233]        300           37          0.123   0.459
+      montant_mensuel_eur dans (34.15, 277.363]        300           40          0.133   0.475
+                     version_logicielle_4.1 = 1        206           18          0.087   0.500
+             anciennete_mois dans (44.0, 144.0]        295           31          0.105   0.516
+                                segment_TPE = 1        231           29          0.126   0.517
+                      canal_acquisition_web = 1        429           46          0.107   0.522
+        jours_depuis_maj dans (51.667, 147.333]        300           24          0.080   0.542
+             nb_utilisateurs dans (3.0, 17.333]        214           24          0.112   0.542
+     taux_disponibilite_90j dans (99.55, 99.88]        301           41          0.136   0.585
+               canal_acquisition_partenaire = 1        176           27          0.153   0.593
+                            offre_essentiel = 1        362           32          0.088   0.594
+                   contrat_support_standard = 1        503           62          0.123   0.597
+     taux_disponibilite_90j dans (99.88, 100.0]        294           33          0.112   0.606
+                                  offre_pro = 1        360           64          0.178   0.609
+     nb_incidents_reseau_90j dans (-0.001, 1.0]        812          107          0.132   0.617
+              anciennete_mois dans (23.0, 44.0]        289           37          0.128   0.622
+                           region_Occitanie = 1         89           14          0.157   0.643
+                contrat_support_prioritaire = 1        287           41          0.143   0.659
+    nb_tickets_critiques_90j dans (-0.001, 3.0]        900          127          0.141   0.661
+satisfaction_derniere_enquete dans (0.999, 4.0]        779          119          0.153   0.681
+                                segment_PME = 1        215           36          0.167   0.694
+                       region_Île-de-France = 1        277           47          0.170   0.702
+      delai_reponse_moyen_h dans (13.233, 85.0]        300           41          0.137   0.707
+                 nb_tickets_90j dans (1.0, 2.0]        221           21          0.095   0.714
+                     version_logicielle_3.2 = 1         93           23          0.247   0.739
+    taux_disponibilite_90j dans (97.899, 99.55]        305           53          0.174   0.755
+             anciennete_mois dans (0.999, 23.0]        316           59          0.187   0.763
+      delai_reponse_moyen_h dans (0.499, 7.967]        300           49          0.163   0.776
+               canal_acquisition_commercial = 1        217           49          0.226   0.816
+         jours_depuis_maj dans (147.333, 720.0]        300           72          0.240   0.819
+                nb_tickets_90j dans (2.0, 11.0]        298           68          0.228   0.824
+                       contrat_support_24-7 = 1        110           24          0.218   0.833
+          nb_utilisateurs dans (17.333, 4799.0]        300           67          0.223   0.836
+                              offre_premium = 1        178           31          0.174   0.839
+   montant_mensuel_eur dans (277.363, 64566.52]        300           65          0.217   0.846
+                       segment_Grand compte = 1         46           18          0.391   0.889
+                     version_logicielle_3.4 = 1        219           56          0.256   0.893
+        nb_incidents_reseau_90j dans (1.0, 4.0]         88           20          0.227   0.900
+                                segment_ETI = 1         91           21          0.231   0.905
+
+=== Moyenne des variables numériques : VP contre FN ===
+type                                FN       VP
+anciennete_mois                  38.88    28.29
+nb_utilisateurs                 249.72   449.18
+montant_mensuel_eur            3365.14  6252.64
+nb_tickets_90j                    1.74     3.51
+nb_tickets_critiques_90j          0.14     0.89
+delai_reponse_moyen_h            12.42    11.93
+taux_disponibilite_90j           99.69    99.54
+nb_incidents_reseau_90j           0.37     0.86
+satisfaction_derniere_enquete     3.79     3.68
+jours_depuis_maj                120.91   308.33
+
+=== 5 faux négatifs les plus 'sûrs' pour le modèle ===
+     anciennete_mois  nb_utilisateurs  montant_mensuel_eur  nb_tickets_90j  nb_tickets_critiques_90j  delai_reponse_moyen_h  proba
+425              102              1.0                19.83               0                         0                   10.6   0.17
+262               81             15.0               220.75               4                         0                   12.6   0.21
+783               32              4.0                77.62               0                         0                   10.6   0.22
+124               37              1.0                21.09               2                         0                   10.2   0.22
+479               57              5.0                36.05               2                         0                   10.9   0.23
