@@ -45,6 +45,9 @@ def evaluer(nom, X, y):
     print(f"vrai 1      {cm[1][0]:8d}   {cm[1][1]:8d}")
 
 
+evaluer("ENTRAINEMENT", X_train_s, y_train)
+
+
 # 5. Validation d'abord (contrôle : on doit retrouver F1 = 0,380)
 evaluer("VALIDATION", X_val_s, y_val)
 
