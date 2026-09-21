@@ -14,6 +14,10 @@ Ce qui ne change pas d'une expérience à l'autre. Sans cela, deux résultats ne
 | Graine aléatoire | 42, fixée partout (split, modèles, cross-validation) |
 | Jeu d'évaluation | Validation (900 lignes) pour toutes les expériences ci-dessous. Le jeu de test (900 lignes) reste intouché jusqu'à l'évaluation finale du modèle retenu |
 
+
+"Résultats de la Random Forest reproduits de façon stable sur ma machine (numpy 2.5.3, pandas 3.0.5, scikit-learn 1.9.0). Un léger écart peut apparaître avec une autre version de scikit-learn ou un ordre de colonnes différent."
+
+
 ## Baseline
 
 La baseline est le point de comparaison de tout le reste. Elle doit être simple et honnête : classe majoritaire, règle métier évidente, ou modèle linéaire sans réglage.
