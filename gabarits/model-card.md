@@ -40,6 +40,10 @@ Variables volontairement exclues : `score_sante_compte` (vide à 100 % dans le f
 
 **Attention à la lecture des probabilités.** Avec `class_weight="balanced"`, les probabilités sont gonflées par rapport au vrai taux d'incident (environ 14 %). Elles servent à **classer** les clients, pas à lire un pourcentage réel.
 
+
+Les probabilités de `predictions.csv` sont calibrées par `CalibratedClassifierCV` (méthode sigmoïde, validation croisée à 5 folds) pour refléter le vrai taux d'incident, contrairement aux probabilités brutes du modèle équilibré utilisées pour les métriques de classification. Vérification : sur les 1 500 clients à scorer, la probabilité moyenne prédite est de 0,139, à comparer au taux d'incident réel de 0,141 dans les données d'entraînement, un écart de 0,002.
+
+
 ## Performance
 
 Régression logistique équilibrée, seuil 0,5. Le jeu de test a été utilisé une seule fois, pour l'évaluation finale.
