@@ -74,7 +74,8 @@ Les scores d'entraînement, de validation et de test sont très proches (F1 de 0
 
 - **Segments faibles** (détail dans `error-analysis.md`) : rappel de 0,27 sur la version logicielle 4.0 (contre 0,89 sur la 3.4), de 0,39 pour les clients de segment Particulier (0,91 pour les ETI), et de 0,34 pour les clients ayant 0 ou 1 ticket sur 90 jours (0,82 au-delà de 2). Le modèle rate surtout les incidents de clients petits et discrets. Ces segments se recouvrent probablement.
 - **Hypothèses sur la donnée** : les variables décrivent l'état des comptes au 30/06/2026, et on suppose que les clients à scorer sont observés dans les mêmes conditions. Les valeurs manquantes sont remplacées par la médiane ou le mode, ce qui suppose qu'elles ne sont pas informatives.
-- **Limites du modèle** : un modèle linéaire ne capte pas les interactions entre variables (par exemple version logicielle et activité). Les probabilités ne sont pas calibrées.
+- **Limites du modèle** : un modèle linéaire ne capte pas les interactions entre variables (par exemple version logicielle et activité). Les probabilités brutes du modèle équilibré ne sont pas calibrées ; celles de predictions.csv ont été recalibrées (voir « Sortie »).
+
 - **Limites de l'évaluation** : avec 127 incidents dans le test, les écarts de rappel inférieurs à environ 15 points sur un segment sont dans le bruit. Dans la validation croisée, le scaler a été ajusté sur tout le train avant les folds, une fuite légère qui ne change pas la conclusion.
 - **Ce qui le ferait vieillir** : un changement de la répartition des versions logicielles, des offres ou du taux d'incident. **Réévaluation recommandée** : tous les trimestres, en comparant le rappel par segment à celui de ce document.
 
