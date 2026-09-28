@@ -28,7 +28,7 @@ Si une réponse est « non » ou « pas sûr », c'est un signal : reprenez le d
 ## Modélisation et comparaison
 
 - [ ] Je sais pourquoi une baseline simple doit précéder tout modèle plus complexe.
-- [ ] Je sais comparer plusieurs modèles avec un protocole stable (mêmes seeds, même configuration).
+- [x] Je sais comparer plusieurs modèles avec un protocole stable (mêmes seeds, même configuration).
 - [ ] Je sais ce qu'apporte la validation croisée par rapport à un simple split unique.
 - [ ] Je sais expliquer pourquoi un modèle plus complexe n'est pas automatiquement meilleur.
 
