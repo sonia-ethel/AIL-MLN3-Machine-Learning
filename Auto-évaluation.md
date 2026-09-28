@@ -21,7 +21,7 @@ Si une réponse est « non » ou « pas sûr », c'est un signal : reprenez le d
 ## Données et features
 
 - [x] Je sais justifier mes choix de traitement des valeurs manquantes plutôt que les appliquer par réflexe.
-- [ ] Je sais construire une feature et expliquer ce qu'elle est censée capturer.
+- [x] Je sais construire une feature et expliquer ce qu'elle est censée capturer.
 - [ ] Je sais poser des splits train/validation/test **avant** de commencer à expérimenter, pas après.
 - [x] Je sais reconnaître une feature qui « triche » parce qu'elle encode indirectement la cible.
 
