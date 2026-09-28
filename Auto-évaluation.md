@@ -15,15 +15,15 @@ Si une réponse est « non » ou « pas sûr », c'est un signal : reprenez le d
 
 - [x] Je sais traduire une question métier en tâche de machine learning (classification, régression, autre).
 - [x] Je sais choisir une cible et une métrique alignées avec l'enjeu métier, et pas seulement avec ce qui est facile à calculer.
-- [ ] Je sais expliquer ce qu'est une fuite de données et repérer les situations qui y mènent.
-- [ ] Je sais dire, avant de commencer, ce qui rendrait mon expérimentation invalide.
+- [x] Je sais expliquer ce qu'est une fuite de données et repérer les situations qui y mènent.
+- [x] Je sais dire, avant de commencer, ce qui rendrait mon expérimentation invalide.
 
 ## Données et features
 
 - [ ] Je sais justifier mes choix de traitement des valeurs manquantes plutôt que les appliquer par réflexe.
 - [ ] Je sais construire une feature et expliquer ce qu'elle est censée capturer.
 - [ ] Je sais poser des splits train/validation/test **avant** de commencer à expérimenter, pas après.
-- [ ] Je sais reconnaître une feature qui « triche » parce qu'elle encode indirectement la cible.
+- [x] Je sais reconnaître une feature qui « triche » parce qu'elle encode indirectement la cible.
 
 ## Modélisation et comparaison
 
