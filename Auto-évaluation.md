@@ -14,7 +14,7 @@ Si une réponse est « non » ou « pas sûr », c'est un signal : reprenez le d
 ## Cadrage du problème
 
 - [x] Je sais traduire une question métier en tâche de machine learning (classification, régression, autre).
-- [ ] Je sais choisir une cible et une métrique alignées avec l'enjeu métier, et pas seulement avec ce qui est facile à calculer.
+- [x] Je sais choisir une cible et une métrique alignées avec l'enjeu métier, et pas seulement avec ce qui est facile à calculer.
 - [ ] Je sais expliquer ce qu'est une fuite de données et repérer les situations qui y mènent.
 - [ ] Je sais dire, avant de commencer, ce qui rendrait mon expérimentation invalide.
 
