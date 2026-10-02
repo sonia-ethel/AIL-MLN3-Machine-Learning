@@ -27,26 +27,26 @@ Si une réponse est « non » ou « pas sûr », c'est un signal : reprenez le d
 
 ## Modélisation et comparaison
 
-- [ ] Je sais pourquoi une baseline simple doit précéder tout modèle plus complexe.
+- [x] Je sais pourquoi une baseline simple doit précéder tout modèle plus complexe.
 - [x] Je sais comparer plusieurs modèles avec un protocole stable (mêmes seeds, même configuration).
 - [ ] Je sais ce qu'apporte la validation croisée par rapport à un simple split unique.
-- [ ] Je sais expliquer pourquoi un modèle plus complexe n'est pas automatiquement meilleur.
+- [x] Je sais expliquer pourquoi un modèle plus complexe n'est pas automatiquement meilleur.
 
 ## Évaluation et analyse d'erreurs
 
-- [ ] Je sais choisir une métrique adaptée à mon problème et justifier ce choix.
-- [ ] Je sais qu'un score global peut cacher des faiblesses sur certains segments.
-- [ ] Je sais analyser des faux positifs et des faux négatifs et en tirer une lecture utile.
-- [ ] Je sais interpréter mes résultats plutôt que me contenter de les afficher.
+- [x] Je sais choisir une métrique adaptée à mon problème et justifier ce choix.
+- [x] Je sais qu'un score global peut cacher des faiblesses sur certains segments.
+- [x] Je sais analyser des faux positifs et des faux négatifs et en tirer une lecture utile.
+- [x] Je sais interpréter mes résultats plutôt que me contenter de les afficher.
 
 ## Limites, biais et transparence
 
-- [ ] Je sais nommer au moins un biais simple qui pourrait affecter mon modèle.
-- [ ] Je sais formuler les limites d'usage de mon modèle sans attendre qu'on me les demande.
-- [ ] Je sais documenter de façon transparente les outils et l'assistance IA utilisés dans mon travail.
+- [x] Je sais nommer au moins un biais simple qui pourrait affecter mon modèle.
+- [x] Je sais formuler les limites d'usage de mon modèle sans attendre qu'on me les demande.
+- [x] Je sais documenter de façon transparente les outils et l'assistance IA utilisés dans mon travail.
 
 ## Reproductibilité et restitution
 
-- [ ] Quelqu'un d'autre pourrait rejouer mon expérimentation à partir de mon code et de mes commandes.
-- [ ] Je sais expliquer pourquoi j'ai écarté certaines pistes, pas seulement celle que j'ai gardée.
-- [ ] Je sais défendre mes résultats devant quelqu'un qui les questionne, y compris sur ce qu'ils ne prouvent pas.
+- [x] Quelqu'un d'autre pourrait rejouer mon expérimentation à partir de mon code et de mes commandes.
+- [x] Je sais expliquer pourquoi j'ai écarté certaines pistes, pas seulement celle que j'ai gardée.
+- [x] Je sais défendre mes résultats devant quelqu'un qui les questionne, y compris sur ce qu'ils ne prouvent pas.
