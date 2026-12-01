@@ -1,0 +1,21 @@
+# Environnements virtuels
+venv/
+.venv/
+env/
+
+# Données lourdes (Datasets)
+dataset/
+*.csv
+*.zip
+*.pkl
+
+# Python
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# Résultats générés (si ce sont des fichiers lourds)
+outputs/
+
+# Système
+.DS_Store
